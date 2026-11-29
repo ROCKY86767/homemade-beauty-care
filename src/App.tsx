@@ -94,7 +94,7 @@ function Layout({ children, settings }: { children: React.ReactNode; settings: S
               height="72"
               decoding="async"
             />
-            <span>Homemade Beauty Care</span>
+            <span className="hbc-brand-script">Homemade Beauty Care</span>
           </div>
         </div>
       )}
@@ -173,7 +173,7 @@ function AppContent() {
           <p className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-primary">Maintenance Mode</p>
           <h1 className="mt-2 font-display text-3xl sm:text-4xl font-bold text-dark">We’ll be back soon</h1>
           <p className="mt-3 text-sm sm:text-base leading-relaxed text-gray-600">
-            {siteSettings?.brand_name || 'Homemade Beauty Care'} is temporarily unavailable while we make some improvements. Please check back shortly.
+            <span className="hbc-brand-script">{siteSettings?.brand_name || 'Homemade Beauty Care'}</span> is temporarily unavailable while we make some improvements. Please check back shortly.
           </p>
           {siteSettings?.brand_tagline_bn && (
             <p className="mt-4 text-sm font-medium text-primary">{siteSettings.brand_tagline_bn}</p>

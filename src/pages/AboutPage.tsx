@@ -35,7 +35,7 @@ export default function AboutPage() {
           <h2 className="font-display text-3xl font-bold text-dark mb-6">আমাদের যাত্রা</h2>
           <div className="space-y-4 text-gray-600 leading-relaxed text-lg">
             <p>
-              Homemade Beauty Care একটি বাংলাদেশী প্রাকৃতিক স্কিনকেয়ার ও হেয়ারকেয়ার ব্র্যান্ড।
+              <span className="hbc-brand-script">Homemade Beauty Care</span> একটি বাংলাদেশী প্রাকৃতিক স্কিনকেয়ার ও হেয়ারকেয়ার ব্র্যান্ড।
               আমরা বিশ্বাস করি, সৌন্দর্যচর্চা হওয়া উচিত সহজ, প্রাকৃতিক ও নিরাপদ।
             </p>
             <p>

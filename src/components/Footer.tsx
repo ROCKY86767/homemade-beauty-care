@@ -64,7 +64,7 @@ export default function Footer({ hidden = false, waitForSettings = false }: { hi
         <div className="luna-footer-brand">
           <img src={settings?.logo_url || "/new-homemade-logo.png"} alt={settings?.brand_name || "Homemade Beauty Care"} width={64} height={64} />
           <div className="luna-footer-brand-copy">
-            <h3>{settings?.brand_name || 'Homemade Beauty Care'}</h3>
+            <h3 className="hbc-brand-script">{settings?.brand_name || 'Homemade Beauty Care'}</h3>
             <p>চুল ও ত্বকের দৈনন্দিন যত্নকে আরও সহজ ও সুন্দর করার জন্য আমাদের যাত্রা।</p>
           </div>
           {socials.length > 0 && <div className="luna-footer-socials">{socials.map(social => <a key={social.label} href={social.url || '#'} target="_blank" rel="noopener noreferrer" aria-label={social.label}><social.icon size={17} /></a>)}</div>}
@@ -81,7 +81,7 @@ export default function Footer({ hidden = false, waitForSettings = false }: { hi
           {subscribed && <p className="luna-subscribe-success">ধন্যবাদ! আপনার ইমেইল যুক্ত হয়েছে।</p>}
         </div>}
       </div>
-      <div className="luna-footer-bottom section-padding"><span>© {new Date().getFullYear()} {settings?.brand_name || 'Homemade Beauty Care'}. All rights reserved.</span></div>
+      <div className="luna-footer-bottom section-padding"><span>© {new Date().getFullYear()} <span className="hbc-brand-script">{settings?.brand_name || 'Homemade Beauty Care'}</span>. All rights reserved.</span></div>
     </footer>
   );
 }

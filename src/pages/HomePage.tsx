@@ -482,7 +482,7 @@ export default function HomePage() { // centralized storefront settings
             {banners.map((banner, idx) => (
               <div key={banner.id} className={idx === currentBanner ? 'luna-hero-slide is-active' : 'luna-hero-slide'} aria-hidden={idx !== currentBanner}>
                 {banner.small_text_bn && <p className="luna-hero-kicker">{banner.small_text_bn}</p>}
-                <h1>{banner.title_bn}</h1>
+                <h1 className={banner.title_bn?.trim().toLowerCase() === (settings?.brand_name || 'Homemade Beauty Care').trim().toLowerCase() ? 'hbc-brand-script' : undefined}>{banner.title_bn}</h1>
                 {banner.description_bn && <p className="luna-hero-description">{banner.description_bn}</p>}
                 <div className="luna-hero-actions">
                   <Link to={banner.button_link || '/shop'} className="luna-hero-primary">{banner.button_text_bn || 'Shop the collection'} <ArrowRight size={17} /></Link>

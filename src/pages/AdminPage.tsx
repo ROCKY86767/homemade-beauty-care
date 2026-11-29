@@ -16,6 +16,7 @@ import {
   ShoppingBag,
   Users,
   MessageCircle,
+  Mail,
   Star,
   Tag,
   ImageIcon,
@@ -69,6 +70,7 @@ type Tab =
   | 'categories'
   | 'orders'
   | 'customers'
+  | 'contact-messages'
   | 'chat'
   | 'quick-responses'
   | 'reviews'
@@ -282,6 +284,7 @@ export default function AdminPage() {
       'categories',
       'orders',
       'customers',
+      'contact-messages',
       'chat',
       'quick-responses',
       'reviews',
@@ -396,6 +399,7 @@ export default function AdminPage() {
     { id: 'categories' as Tab, label: 'Categories', icon: FolderTree },
     { id: 'orders' as Tab, label: 'Orders', icon: ShoppingBag },
     { id: 'customers' as Tab, label: 'Customers', icon: Users },
+    { id: 'contact-messages' as Tab, label: 'Contact Messages', icon: Mail },
     { id: 'chat' as Tab, label: 'Live Chat', icon: MessageCircle },
     { id: 'quick-responses' as Tab, label: 'Quick Responses', icon: MessageCircle },
     { id: 'reviews' as Tab, label: 'Customer Reviews', icon: Star },
@@ -570,6 +574,10 @@ export default function AdminPage() {
 
             {activeTab === 'customers' && (
               <CustomersView />
+            )}
+
+            {activeTab === 'contact-messages' && (
+              <ContactMessagesView />
             )}
 
             {activeTab === 'chat' && (
@@ -7059,6 +7067,105 @@ function HomepageComboSettingsView() {
           </button>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* =========================================================
+   CONTACT MESSAGES
+========================================================= */
+
+function ContactMessagesView() {
+  const [items, setItems] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [search, setSearch] = useState('');
+
+  const load = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      const { data, error: queryError } = await supabase
+        .from('messages')
+        .select('id,name,email,message,created_at')
+        .order('created_at', { ascending: false });
+      if (queryError) throw queryError;
+      setItems(data || []);
+    } catch (err: any) {
+      setError(err?.message || 'Contact messages load করা যায়নি।');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { load(); }, []);
+
+  const filteredItems = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    if (!term) return items;
+    return items.filter((item) =>
+      [item.name, item.email, item.message]
+        .some((value) => String(value || '').toLowerCase().includes(term))
+    );
+  }, [items, search]);
+
+  return (
+    <div>
+      <PageHeader
+        title="Contact Messages"
+        description="ওয়েবসাইটের Contact Form থেকে পাঠানো কাস্টমারদের সব মেসেজ এখানে দেখা যাবে।"
+        action={
+          <button onClick={load} disabled={loading} className="inline-flex items-center gap-2 rounded-lg border bg-white px-4 py-2 text-sm hover:bg-gray-50 disabled:opacity-50">
+            <RefreshCw className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
+            Refresh
+          </button>
+        }
+      />
+
+      <ErrorBox error={error} retry={load} />
+
+      <div className="mb-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+        <input
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="নাম, ইমেইল বা মেসেজ দিয়ে খুঁজুন..."
+          className="w-full rounded-lg border border-gray-300 bg-white px-3 py-2.5 text-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+        />
+        <div className="text-sm text-gray-500">
+          {filteredItems.length} of {items.length} messages
+        </div>
+      </div>
+
+      {loading ? <LoadingBox /> : (
+        <div className="space-y-3">
+          {filteredItems.map((item) => (
+            <article key={item.id} className="rounded-xl border border-gray-200 bg-white p-4 sm:p-5">
+              <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                <div className="min-w-0">
+                  <h3 className="font-semibold text-gray-900 break-words">{item.name || 'নাম দেওয়া হয়নি'}</h3>
+                  {item.email ? (
+                    <a href={`mailto:${item.email}`} className="mt-1 inline-flex max-w-full items-center gap-1.5 break-all text-sm text-primary hover:underline">
+                      <Mail className="h-4 w-4 shrink-0" />
+                      {item.email}
+                    </a>
+                  ) : (
+                    <p className="mt-1 text-sm text-gray-400">ইমেইল দেওয়া হয়নি</p>
+                  )}
+                </div>
+                <time className="shrink-0 text-xs text-gray-500">{dateTime(item.created_at)}</time>
+              </div>
+              <div className="mt-4 whitespace-pre-wrap break-words rounded-lg bg-gray-50 p-3 text-sm leading-6 text-gray-700">
+                {item.message || 'কোনো মেসেজ নেই'}
+              </div>
+            </article>
+          ))}
+          {!filteredItems.length && (
+            <div className="rounded-xl border border-dashed bg-white p-10 text-center text-sm text-gray-500">
+              {items.length ? 'এই সার্চের সঙ্গে মিলে এমন কোনো মেসেজ পাওয়া যায়নি।' : 'এখনো কোনো Contact Message আসেনি।'}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

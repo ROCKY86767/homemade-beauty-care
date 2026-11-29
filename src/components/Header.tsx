@@ -114,7 +114,7 @@ export default function Header() {
               />
 
               <div className="block min-w-0 flex-1">
-                <h1 className={`font-display font-bold leading-tight text-dark whitespace-normal break-words transition-all duration-300 ${scrolled ? "text-[11px] sm:text-lg" : "text-xs sm:text-2xl"}`}>
+                <h1 className={`hbc-brand-script font-display font-bold leading-tight text-dark whitespace-normal break-words transition-all duration-300 ${scrolled ? "text-[11px] sm:text-lg" : "text-xs sm:text-2xl"}`}>
                   {settings?.brand_name || 'Homemade Beauty Care'}
                 </h1>
 

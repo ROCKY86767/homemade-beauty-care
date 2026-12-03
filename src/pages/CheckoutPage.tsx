@@ -96,11 +96,9 @@ export default function CheckoutPage() {
     name: '',
     mobile: '',
     altMobile: '',
-    email: '',
     district: 'ঢাকা',
     area: '',
     address: '',
-    note: '',
   });
 
   const [paymentMethod, setPaymentMethod] =
@@ -202,10 +200,6 @@ export default function CheckoutPage() {
 
         setAccountEmail(email);
 
-        setForm(prev => ({
-          ...prev,
-          email,
-        }));
       } else {
         setUserId(null);
         setAccountEmail('');
@@ -296,10 +290,6 @@ export default function CheckoutPage() {
       mobile: savedAddress.mobile,
       altMobile:
         savedAddress.alt_mobile || '',
-      email:
-        accountEmail ||
-        savedAddress.email ||
-        '',
       district: savedAddress.district,
       area: savedAddress.area,
       address: savedAddress.address,
@@ -447,7 +437,6 @@ export default function CheckoutPage() {
       setCouponError(
         t('Please enter a coupon code.', 'অনুগ্রহ করে কুপন কোড লিখুন।')
       );
-
       setCouponSuccess('');
 
       return;
@@ -623,11 +612,6 @@ export default function CheckoutPage() {
       return;
     }
 
-    if (settings?.checkout_require_email === true && !form.email.trim()) {
-      setError(t('Please enter your email address.', 'অনুগ্রহ করে ইমেইল ঠিকানা লিখুন।'));
-      return;
-    }
-
     if (settings?.checkout_require_terms === true && !termsAccepted) {
       setError(t('Please accept the terms and conditions to continue.', 'চালিয়ে যেতে শর্তাবলিতে সম্মতি দিন।'));
       return;
@@ -718,13 +702,11 @@ export default function CheckoutPage() {
               customer_name: form.name,
               mobile: cleanMobile,
               alt_phone: form.altMobile || null,
-              email: userId
-                ? accountEmail || null
-                : form.email || null,
+              email: userId ? accountEmail || null : null,
               district: form.district,
               area: form.area,
               address: form.address,
-              order_note: form.note || null,
+              order_note: null,
               payment_method: paymentMethod,
             },
             p_items: items.map(item => ({
@@ -898,7 +880,6 @@ export default function CheckoutPage() {
           </Link>
 
           <ChevronRight size={14} />
-
           <span className="text-ink font-medium">
             {t('Complete Your Order', 'আপনার অর্ডার সম্পন্ন করুন')}
           </span>
@@ -992,39 +973,6 @@ export default function CheckoutPage() {
                   />
                 </div>
 
-                {/* Email */}
-                <div>
-                  <label className="text-sm font-medium text-ink mb-1.5 block">
-                    {t('Email Address', 'ইমেইল ঠিকানা')}
-                  </label>
-
-                  <input
-                    type="email"
-                    required={settings?.checkout_require_email === true}
-                    value={form.email}
-                    readOnly={!!userId}
-                    onChange={e =>
-                      setForm({
-                        ...form,
-                        email:
-                          e.target.value,
-                      })
-                    }
-                    className={`input-field ${
-                      userId
-                        ? 'bg-gray-50'
-                        : ''
-                    }`}
-                    placeholder={t('Enter your email address', 'আপনার ইমেইল ঠিকানা লিখুন')}
-                  />
-
-                  {userId && (
-                    <p className="text-xs text-gray-400 mt-1">
-                      {t('Your verified account email', 'আপনার যাচাইকৃত অ্যাকাউন্টের ইমেইল')}
-                    </p>
-                  )}
-                </div>
-
                 {/* District */}
                 <div>
                   <label className="text-sm font-medium text-ink mb-1.5 block">
@@ -1113,27 +1061,6 @@ export default function CheckoutPage() {
                     }
                     className="input-field resize-none"
                     placeholder={t('House/Holding number, road, thana/police station', 'বাড়ি/হোল্ডিং নম্বর, সড়ক, থানা/পুলিশ স্টেশনের ঠিকানা')}
-                  />
-                </div>
-
-                {/* Note */}
-                <div className="sm:col-span-2">
-                  <label className="text-sm font-medium text-ink mb-1.5 block">
-                    {t('Order Note', 'অর্ডার সম্পর্কে বিশেষ নির্দেশনা')}
-                  </label>
-
-                  <textarea
-                    rows={2}
-                    value={form.note}
-                    onChange={e =>
-                      setForm({
-                        ...form,
-                        note:
-                          e.target.value,
-                      })
-                    }
-                    className="input-field resize-none"
-                    placeholder={t('Any special instructions for your order (optional)', 'অর্ডার সম্পর্কে বিশেষ নির্দেশনা (ঐচ্ছিক)')}
                   />
                 </div>
 
@@ -1397,8 +1324,7 @@ export default function CheckoutPage() {
                         }
                       </p>
 
-                      <div className="mt-2 inline-flex items-center gap-2 rounded-lg border border-gray-200 px-1.5 py-1">
-                        <button
+                      <div className="mt-2 inline-flex items-center gap-2 rounded-lg border border-gray-200 px-1.5 py-1">                        <button
                           type="button"
                           aria-label={t('Decrease quantity', 'পরিমাণ কমান')}
                           onClick={() => updateQuantity(item.product.id, item.quantity - 1)}

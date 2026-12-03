@@ -1324,7 +1324,8 @@ export default function CheckoutPage() {
                         }
                       </p>
 
-                      <div className="mt-2 inline-flex items-center gap-2 rounded-lg border border-gray-200 px-1.5 py-1">                        <button
+                      <div className="mt-2 inline-flex items-center gap-2 rounded-lg border border-gray-200 px-1.5 py-1">
+                        <button
                           type="button"
                           aria-label={t('Decrease quantity', 'পরিমাণ কমান')}
                           onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
